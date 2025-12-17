@@ -1,10 +1,10 @@
-# Pas de dépendances externes pour le moment
-# Le serveur utilise uniquement les bibliothèques Python standard :
-# - socket (communication réseau)
-# - threading (gestion multi-clients)
-# - json (format de messages)
+# FastAPI et serveur
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
 
-# Plus tard on ajoutera :
-# fastapi==0.104.1
-# uvicorn==0.24.0
-# cryptography==41.0.7
+# CORS pour Angular
+fastapi-cors==0.0.6
+
+# Pas d'autres dépendances pour le moment
+# Le socket server utilise les libs standard Python

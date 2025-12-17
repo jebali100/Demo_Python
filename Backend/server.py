@@ -11,6 +11,10 @@ PORT = 5555       # Port pour les agents
 # Dictionnaire pour stocker les clients connectés
 clients_connectes = {}
 
+# Stockage des derniers screenshots par élève
+last_screenshots = {}
+pending_approvals = {}
+
 def log(message):
     """Affiche un message avec timestamp"""
     timestamp = datetime.now().strftime("%H:%M:%S")
@@ -29,6 +33,11 @@ def envoyer_message(client_socket, message_dict):
     except Exception as e:
         log(f"❌ Erreur envoi message: {e}")
         return False
+
+# Fonction pour l'API
+def get_last_screenshot(student_id):
+    """Récupère le dernier screenshot d'un élève (utilisé par l'API)"""
+    return last_screenshots.get(student_id)
 
 def recevoir_message(client_socket):
     """Reçoit un message JSON du client"""
@@ -62,15 +71,32 @@ def gerer_client(client_socket, client_address):
     student_id = None
     
     try:
-        # Attendre l'authentification
+        # Attendre premier message
         message = recevoir_message(client_socket)
         
-        if message and message.get('type') == 'AUTH':
+        if message and message.get('type') == 'APPROVAL_REQUEST':
+            username = message.get('username')
+            if username:
+                pending_approvals[username] = {
+                    'socket': client_socket,
+                    'address': client_address,
+                    'nom': username,
+                    'requested_at': time.time(),
+                    'approved': False
+                }
+                envoyer_message(client_socket, {'type': 'APPROVAL_PENDING'})
+                log(f"📝 Demande d'approbation reçue de {username}")
+        elif message and message.get('type') == 'AUTH':
             username = message.get('username')
             password = message.get('password')
-            
-            # Authentification simple (à améliorer en production)
             if username and password == 'password123':
+                approved = True
+                if username in pending_approvals:
+                    approved = pending_approvals[username].get('approved', False)
+                if not approved:
+                    envoyer_message(client_socket, {'type': 'AUTH_FAILED', 'message': 'Approbation requise'})
+                    log(f"❌ Auth refusée (approbation manquante) pour {username}")
+                    return
                 student_id = username
                 clients_connectes[student_id] = {
                     'socket': client_socket,
@@ -78,44 +104,66 @@ def gerer_client(client_socket, client_address):
                     'nom': username,
                     'connecte_depuis': time.time()
                 }
-                
-                # Réponse d'authentification réussie
-                reponse = {
-                    'type': 'AUTH_SUCCESS',
-                    'student_id': student_id,
-                    'message': 'Connexion réussie'
-                }
+                if username in pending_approvals:
+                    del pending_approvals[username]
+                reponse = {'type': 'AUTH_SUCCESS', 'student_id': student_id, 'message': 'Connexion réussie'}
                 envoyer_message(client_socket, reponse)
                 log(f"✅ {student_id} authentifié avec succès")
-                
-                # Boucle d'écoute des messages
-                while True:
-                    message = recevoir_message(client_socket)
-                    
-                    if not message:
-                        break  # Connexion fermée
-                    
-                    # Traiter différents types de messages
-                    if message.get('type') == 'HEARTBEAT':
-                        # Répondre au heartbeat
-                        envoyer_message(client_socket, {'type': 'HEARTBEAT_ACK'})
-                        log(f"💓 Heartbeat de {student_id}")
-                    
-                    elif message.get('type') == 'SCREENSHOT_DATA':
-                        log(f"📸 Screenshot reçu de {student_id}")
-                        # Ici on pourrait diffuser l'image vers Angular
-                    
-                    elif message.get('type') == 'DISCONNECT':
-                        log(f"👋 {student_id} se déconnecte")
-                        break
             else:
-                # Authentification échouée
-                reponse = {
-                    'type': 'AUTH_FAILED',
-                    'message': 'Identifiants invalides'
-                }
-                envoyer_message(client_socket, reponse)
+                envoyer_message(client_socket, {'type': 'AUTH_FAILED', 'message': 'Identifiants invalides'})
                 log(f"❌ Authentification échouée pour {username}")
+                return
+        else:
+            log("⚠️ Message initial invalide")
+            return
+        
+        while True:
+            message = recevoir_message(client_socket)
+            if not message:
+                break
+            if message.get('type') == 'AUTH':
+                username = message.get('username')
+                password = message.get('password')
+                if username and password == 'password123':
+                    approved = True
+                    if username in pending_approvals:
+                        approved = pending_approvals[username].get('approved', False)
+                    if not approved:
+                        envoyer_message(client_socket, {'type': 'AUTH_FAILED', 'message': 'Approbation requise'})
+                        log(f"❌ Auth refusée (approbation manquante) pour {username}")
+                        continue
+                    student_id = username
+                    clients_connectes[student_id] = {
+                        'socket': client_socket,
+                        'address': client_address,
+                        'nom': username,
+                        'connecte_depuis': time.time()
+                    }
+                    if username in pending_approvals:
+                        del pending_approvals[username]
+                    envoyer_message(client_socket, {'type': 'AUTH_SUCCESS', 'student_id': student_id, 'message': 'Connexion réussie'})
+                    log(f"✅ {student_id} authentifié avec succès")
+                    continue
+                else:
+                    envoyer_message(client_socket, {'type': 'AUTH_FAILED', 'message': 'Identifiants invalides'})
+                    log(f"❌ Authentification échouée pour {username}")
+                    continue
+            if message.get('type') == 'HEARTBEAT':
+                envoyer_message(client_socket, {'type': 'HEARTBEAT_ACK'})
+                if student_id:
+                    log(f"💓 Heartbeat de {student_id}")
+            elif message.get('type') == 'SCREENSHOT_DATA':
+                if student_id:
+                    log(f"📸 Screenshot reçu de {student_id}")
+                    image_data = message.get('image')
+                    if image_data:
+                        last_screenshots[student_id] = image_data
+                    else:
+                        log("⚠️ Screenshot sans image")
+            elif message.get('type') == 'DISCONNECT':
+                if student_id:
+                    log(f"👋 {student_id} se déconnecte")
+                break
     
     except Exception as e:
         log(f"❌ Erreur avec {student_id or client_address}: {e}")

@@ -2,30 +2,51 @@ import socket
 import json
 import time
 import threading
+import base64
+import io
 from datetime import datetime
 
+# Imports pour capture écran avec robustesse
+try:
+    from mss import mss  # rapide, multi-écrans
+except ImportError:
+    mss = None
+
+try:
+    from PIL import Image  # manipulation d'images
+except ImportError:
+    Image = None
+
 # Configuration
-SERVER_HOST = '127.0.0.1'  # localhost pour test (changez vers l'IP du serveur en production)
+SERVER_HOST = '127.0.0.1'  # localhost pour test
 SERVER_PORT = 5555
-USERNAME = 'eleve_01'      # Changez pour chaque PC élève
+USERNAME = 'eleve_01'      # Changez pour chaque PC
 PASSWORD = 'password123'
 
-# Socket client
+# Variables globales
 client_socket = None
 connecte = False
 
 def log(message):
-    """Affiche un message avec timestamp"""
+    """Affiche un message avec timestamp et écrit dans un fichier de log"""
     timestamp = datetime.now().strftime("%H:%M:%S")
-    print(f"[{timestamp}] {message}")
+    line = f"[{timestamp}] {message}"
+    try:
+        print(line, flush=True)
+    except Exception:
+        pass
+    try:
+        with open("agent.log", "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except Exception:
+        # Ne jamais arrêter l'agent à cause du logging
+        pass
 
 def envoyer_message(message_dict):
     """Envoie un message JSON au serveur"""
     global client_socket
     try:
-        # Convertir en JSON
         message_json = json.dumps(message_dict)
-        # Envoyer la taille puis le message
         taille = len(message_json)
         client_socket.send(taille.to_bytes(4, byteorder='big'))
         client_socket.send(message_json.encode('utf-8'))
@@ -38,14 +59,12 @@ def recevoir_message():
     """Reçoit un message JSON du serveur"""
     global client_socket
     try:
-        # Recevoir la taille
         taille_bytes = client_socket.recv(4)
         if not taille_bytes:
             return None
         
         taille = int.from_bytes(taille_bytes, byteorder='big')
         
-        # Recevoir le message complet
         message_json = b''
         while len(message_json) < taille:
             chunk = client_socket.recv(min(taille - len(message_json), 4096))
@@ -53,11 +72,47 @@ def recevoir_message():
                 return None
             message_json += chunk
         
-        # Décoder
         message_dict = json.loads(message_json.decode('utf-8'))
         return message_dict
     except Exception as e:
         log(f"❌ Erreur réception: {e}")
+        return None
+
+def capturer_ecran():
+    """Capture l'écran et retourne l'image en base64"""
+    try:
+        log("📸 Capture de l'écran en cours...")
+
+        # Méthode 1 : mss si disponible
+        if mss is not None and Image is not None:
+            with mss() as sct:
+                monitor = sct.monitors[1]
+                screenshot = sct.grab(monitor)
+                img = Image.frombytes('RGB', screenshot.size, screenshot.bgra, 'raw', 'BGRX')
+        else:
+            # Méthode 2 : pyautogui (fallback)
+            try:
+                import pyautogui
+                img = pyautogui.screenshot()
+            except Exception as e:
+                log(f"❌ Fallback pyautogui indisponible: {e}")
+                return None
+
+        # Redimension (optionnel)
+        # if hasattr(Image, 'Resampling'):
+        #     img.thumbnail((1280, 720), Image.Resampling.LANCZOS)
+
+        # Compression JPEG + base64
+        buffer = io.BytesIO()
+        img.save(buffer, format='JPEG', quality=70, optimize=True)
+        image_base64 = base64.b64encode(buffer.getvalue()).decode('utf-8')
+
+        taille_ko = len(image_base64) / 1024
+        log(f"✅ Capture réussie ({taille_ko:.1f} KB)")
+        return image_base64
+
+    except Exception as e:
+        log(f"❌ Erreur capture d'écran: {e}")
         return None
 
 def authentification():
@@ -75,7 +130,6 @@ def authentification():
     }
     
     if envoyer_message(message_auth):
-        # Attendre la réponse
         reponse = recevoir_message()
         
         if reponse and reponse.get('type') == 'AUTH_SUCCESS':
@@ -92,7 +146,7 @@ def envoyer_heartbeat():
     global connecte
     
     while connecte:
-        time.sleep(30)  # Attendre 30 secondes
+        time.sleep(30)
         
         if connecte:
             message_heartbeat = {
@@ -121,32 +175,48 @@ def ecouter_serveur():
             connecte = False
             break
         
-        # Traiter les différents types de messages
         type_message = message.get('type')
         
         if type_message == 'HEARTBEAT_ACK':
-            # Réponse au heartbeat, rien à faire
+            # Réponse au heartbeat
             pass
         
         elif type_message == 'SCREENSHOT_REQUEST':
-            log("📸 Commande de capture d'écran reçue")
-            # TODO: Capturer l'écran et envoyer
-            # Pour le moment, on simule
-            reponse = {
-                'type': 'SCREENSHOT_DATA',
-                'image': 'simulation_image_base64',
-                'format': 'jpeg',
-                'timestamp': time.time()
-            }
-            envoyer_message(reponse)
+            log("📸 Demande de capture d'écran reçue")
+            
+            # Capturer l'écran
+            image_base64 = capturer_ecran()
+            
+            if image_base64:
+                # Envoyer l'image au serveur
+                reponse = {
+                    'type': 'SCREENSHOT_DATA',
+                    'student_id': USERNAME,
+                    'image': image_base64,
+                    'format': 'jpeg',
+                    'timestamp': time.time()
+                }
+                
+                if envoyer_message(reponse):
+                    log("✅ Screenshot envoyé au serveur")
+                else:
+                    log("❌ Échec envoi screenshot")
+            else:
+                # Envoyer erreur
+                erreur = {
+                    'type': 'SCREENSHOT_FAILED',
+                    'student_id': USERNAME,
+                    'error': 'Impossible de capturer l\'écran'
+                }
+                envoyer_message(erreur)
         
         elif type_message == 'BLOCK_INPUT':
             log("🔒 Commande de blocage clavier/souris reçue")
-            # TODO: Bloquer les périphériques
-            # Pour le moment, on confirme juste
+            # TODO: Implémenter le blocage (prochaine étape)
             reponse = {
                 'type': 'INPUT_BLOCKED',
-                'status': 'success'
+                'status': 'success',
+                'message': 'Blocage non encore implémenté'
             }
             envoyer_message(reponse)
         
@@ -169,16 +239,46 @@ def se_connecter():
         try:
             log(f"🔌 Tentative de connexion à {SERVER_HOST}:{SERVER_PORT}...")
             
-            # Créer le socket
             client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            client_socket.settimeout(10)  # Timeout de 10 secondes
+            client_socket.settimeout(10)
             
-            # Se connecter
             client_socket.connect((SERVER_HOST, SERVER_PORT))
             log("✅ Connecté au serveur !")
             
-            # Authentification
+            approval_req = {
+                'type': 'APPROVAL_REQUEST',
+                'username': USERNAME,
+                'machine_info': {
+                    'hostname': socket.gethostname(),
+                    'timestamp': time.time()
+                }
+            }
+            envoyer_message(approval_req)
+            try:
+                client_socket.settimeout(120)
+            except Exception:
+                pass
+            decision = None
+            while True:
+                msg = recevoir_message()
+                if not msg:
+                    break
+                t = msg.get('type')
+                if t == 'APPROVAL_PENDING':
+                    continue
+                if t == 'APPROVAL_DECISION':
+                    decision = msg.get('approved')
+                    break
+            if not decision:
+                log("❌ Approbation refusée ou expirée")
+                client_socket.close()
+                return False
             if authentification():
+                # Désactiver le timeout pour l'écoute continue
+                try:
+                    client_socket.settimeout(None)
+                except Exception:
+                    pass
                 connecte = True
                 return True
             else:
@@ -207,7 +307,6 @@ def demarrer_agent():
     log("🚀 Démarrage de l'agent...")
     log(f"👤 Utilisateur: {USERNAME}")
     
-    # Se connecter
     if se_connecter():
         # Démarrer le thread heartbeat
         thread_heartbeat = threading.Thread(target=envoyer_heartbeat, daemon=True)
@@ -220,7 +319,6 @@ def demarrer_agent():
     log("🔌 Déconnexion...")
     if client_socket:
         try:
-            # Envoyer message de déconnexion
             envoyer_message({'type': 'DISCONNECT'})
             client_socket.close()
         except:

@@ -1,0 +1,54 @@
+[08:04:27] 🚀 Démarrage de l'agent...
+[08:04:27] 👤 Utilisateur: eleve_01
+[08:04:27] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[08:04:27] ✅ Connecté au serveur !
+[08:04:37] ❌ Erreur réception: timed out
+[08:04:37] ❌ Approbation refusée ou expirée
+[08:04:37] 🔌 Déconnexion...
+[08:04:37] ❌ Erreur envoi: [WinError 10038] Une opération a été tentée sur autre chose qu’un socket
+[08:04:37] 👋 Agent arrêté
+[08:06:49] 🚀 Démarrage de l'agent...
+[08:06:49] 👤 Utilisateur: eleve_01
+[08:06:49] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[08:06:49] ✅ Connecté au serveur !
+[08:08:49] ❌ Erreur réception: timed out
+[08:08:49] ❌ Approbation refusée ou expirée
+[08:08:49] 🔌 Déconnexion...
+[08:08:49] ❌ Erreur envoi: [WinError 10038] Une opération a été tentée sur autre chose qu’un socket
+[08:08:49] 👋 Agent arrêté
+[08:09:01] 🚀 Démarrage de l'agent...
+[08:09:01] 👤 Utilisateur: eleve_01
+[08:09:01] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[08:09:01] ✅ Connecté au serveur !
+[08:10:35] 🔑 Envoi des identifiants...
+[08:10:35] ✅ Authentification réussie ! ID: eleve_01
+[08:10:35] 👂 Écoute des commandes du serveur...
+[08:11:05] 💓 Heartbeat envoyé
+[08:11:35] 💓 Heartbeat envoyé
+[08:12:05] 💓 Heartbeat envoyé
+[08:12:35] 💓 Heartbeat envoyé
+[08:13:05] 💓 Heartbeat envoyé
+[08:13:35] 💓 Heartbeat envoyé
+[08:14:05] 💓 Heartbeat envoyé
+[08:14:35] 💓 Heartbeat envoyé
+[08:15:05] 💓 Heartbeat envoyé
+[08:15:35] 💓 Heartbeat envoyé
+[08:16:05] 💓 Heartbeat envoyé
+[08:16:35] 💓 Heartbeat envoyé
+[08:16:51] 
+⚠️ Arrêt demandé par l'utilisateur
+[08:45:35] 🚀 Démarrage de l'agent...
+[08:45:35] 👤 Utilisateur: eleve_01
+[08:45:35] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[08:45:35] ✅ Connecté au serveur !
+[08:47:35] ❌ Erreur réception: timed out
+[08:47:35] ❌ Approbation refusée ou expirée
+[08:47:35] 🔌 Déconnexion...
+[08:47:35] ❌ Erreur envoi: [WinError 10038] Une opération a été tentée sur autre chose qu’un socket
+[08:47:35] 👋 Agent arrêté
+[08:49:53] 🚀 Démarrage de l'agent...
+[08:49:53] 👤 Utilisateur: eleve_01
+[08:49:53] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[08:49:53] ✅ Connecté au serveur !
+[08:51:53] 
+⚠️ Arrêt demandé par l'utilisateur

@@ -1,0 +1,396 @@
+[06:58:21] 🚀 Démarrage de l'agent...
+[06:58:21] 👤 Utilisateur: eleve_01
+[06:58:21] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[06:58:21] ✅ Connecté au serveur !
+[06:58:21] 🔑 Envoi des identifiants...
+[06:58:21] ✅ Authentification réussie ! ID: eleve_01
+[06:58:21] 👂 Écoute des commandes du serveur...
+[06:58:51] 💓 Heartbeat envoyé
+[06:59:21] 💓 Heartbeat envoyé
+[06:59:51] 💓 Heartbeat envoyé
+[07:00:21] 💓 Heartbeat envoyé
+[07:00:51] 💓 Heartbeat envoyé
+[07:01:08] ❌ Erreur réception: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+[07:01:08] ❌ Connexion perdue avec le serveur
+[07:01:08] 🔌 Déconnexion...
+[07:01:08] ❌ Erreur envoi: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+[07:01:08] 👋 Agent arrêté
+[07:08:03] 🚀 Démarrage de l'agent...
+[07:08:03] 👤 Utilisateur: eleve_01
+[07:08:03] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[07:08:03] ✅ Connecté au serveur !
+[07:08:03] 🔑 Envoi des identifiants...
+[07:08:03] ✅ Authentification réussie ! ID: eleve_01
+[07:08:03] 👂 Écoute des commandes du serveur...
+[07:08:33] 💓 Heartbeat envoyé
+[07:09:03] 💓 Heartbeat envoyé
+[07:09:26] 📸 Demande de capture d'écran reçue
+[07:09:26] 📸 Capture de l'écran en cours...
+[07:09:27] ✅ Capture réussie (110.7 KB)
+[07:09:27] ✅ Screenshot envoyé au serveur
+[07:09:33] 💓 Heartbeat envoyé
+[07:09:41] 📸 Demande de capture d'écran reçue
+[07:09:41] 📸 Capture de l'écran en cours...
+[07:09:41] ✅ Capture réussie (195.2 KB)
+[07:09:41] ✅ Screenshot envoyé au serveur
+[07:10:03] 💓 Heartbeat envoyé
+[07:10:33] 💓 Heartbeat envoyé
+[07:11:03] 💓 Heartbeat envoyé
+[07:11:33] 💓 Heartbeat envoyé
+[07:12:03] 💓 Heartbeat envoyé
+[07:12:30] 📸 Demande de capture d'écran reçue
+[07:12:30] 📸 Capture de l'écran en cours...
+[07:12:30] ✅ Capture réussie (120.7 KB)
+[07:12:30] ✅ Screenshot envoyé au serveur
+[07:12:32] 📸 Demande de capture d'écran reçue
+[07:12:32] 📸 Capture de l'écran en cours...
+[07:12:32] ✅ Capture réussie (120.5 KB)
+[07:12:32] ✅ Screenshot envoyé au serveur
+[07:12:32] 📸 Demande de capture d'écran reçue
+[07:12:32] 📸 Capture de l'écran en cours...
+[07:12:32] ✅ Capture réussie (120.5 KB)
+[07:12:32] ✅ Screenshot envoyé au serveur
+[07:12:33] 💓 Heartbeat envoyé
+[07:13:03] 💓 Heartbeat envoyé
+[07:13:33] 💓 Heartbeat envoyé
+[07:14:03] 💓 Heartbeat envoyé
+[07:14:33] 💓 Heartbeat envoyé
+[07:15:03] 💓 Heartbeat envoyé
+[07:15:23] 📸 Demande de capture d'écran reçue
+[07:15:23] 📸 Capture de l'écran en cours...
+[07:15:23] ✅ Capture réussie (117.4 KB)
+[07:15:23] ✅ Screenshot envoyé au serveur
+[07:15:33] 💓 Heartbeat envoyé
+[07:16:03] 💓 Heartbeat envoyé
+[07:16:33] 💓 Heartbeat envoyé
+[07:17:03] 💓 Heartbeat envoyé
+[07:17:33] 💓 Heartbeat envoyé
+[07:18:03] 💓 Heartbeat envoyé
+[07:18:33] 💓 Heartbeat envoyé
+[07:19:03] 💓 Heartbeat envoyé
+[07:19:33] 💓 Heartbeat envoyé
+[07:20:03] 💓 Heartbeat envoyé
+[07:20:33] 💓 Heartbeat envoyé
+[07:21:03] 💓 Heartbeat envoyé
+[07:21:33] 💓 Heartbeat envoyé
+[07:22:03] 💓 Heartbeat envoyé
+[07:22:33] 💓 Heartbeat envoyé
+[07:23:03] 💓 Heartbeat envoyé
+[07:23:06] 📸 Demande de capture d'écran reçue
+[07:23:06] 📸 Capture de l'écran en cours...
+[07:23:06] ✅ Capture réussie (108.6 KB)
+[07:23:06] ✅ Screenshot envoyé au serveur
+[07:23:12] 📸 Demande de capture d'écran reçue
+[07:23:12] 📸 Capture de l'écran en cours...
+[07:23:12] ✅ Capture réussie (205.4 KB)
+[07:23:12] ✅ Screenshot envoyé au serveur
+[07:23:20] 📸 Demande de capture d'écran reçue
+[07:23:20] 📸 Capture de l'écran en cours...
+[07:23:20] ✅ Capture réussie (120.5 KB)
+[07:23:20] ✅ Screenshot envoyé au serveur
+[07:23:33] 💓 Heartbeat envoyé
+[07:24:03] 💓 Heartbeat envoyé
+[07:24:33] 💓 Heartbeat envoyé
+[07:25:03] 💓 Heartbeat envoyé
+[07:25:33] 💓 Heartbeat envoyé
+[07:26:03] 💓 Heartbeat envoyé
+[07:26:33] 💓 Heartbeat envoyé
+[07:27:03] 💓 Heartbeat envoyé
+[07:27:33] 💓 Heartbeat envoyé
+[07:28:03] 💓 Heartbeat envoyé
+[07:28:21] 📸 Demande de capture d'écran reçue
+[07:28:21] 📸 Capture de l'écran en cours...
+[07:28:21] ✅ Capture réussie (117.1 KB)
+[07:28:21] ✅ Screenshot envoyé au serveur
+[07:28:33] 💓 Heartbeat envoyé
+[07:29:03] 💓 Heartbeat envoyé
+[08:20:58] 🚀 Démarrage de l'agent...
+[08:20:58] 👤 Utilisateur: eleve_01
+[08:20:58] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[08:20:58] ✅ Connecté au serveur !
+[08:22:58] ❌ Erreur réception: timed out
+[08:22:58] ❌ Approbation refusée ou expirée
+[08:22:58] 🔌 Déconnexion...
+[08:22:58] ❌ Erreur envoi: [WinError 10038] Une opération a été tentée sur autre chose qu’un socket
+[08:22:58] 👋 Agent arrêté
+[08:55:28] 🚀 Démarrage de l'agent...
+[08:55:28] 👤 Utilisateur: eleve_01
+[08:55:28] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[08:55:28] ✅ Connecté au serveur !
+[08:57:28] 
+⚠️ Arrêt demandé par l'utilisateur
+[09:09:27] 🚀 Démarrage de l'agent...
+[09:09:27] 👤 Utilisateur: eleve_01
+[09:09:27] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[09:09:27] ✅ Connecté au serveur !
+[09:09:27] ❌ Erreur réception: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+[09:09:27] ❌ Approbation refusée ou expirée
+[09:09:27] 🔌 Déconnexion...
+[09:09:27] ❌ Erreur envoi: [WinError 10038] Une opération a été tentée sur autre chose qu’un socket
+[09:09:27] 👋 Agent arrêté
+[09:09:32] 🚀 Démarrage de l'agent...
+[09:09:32] 👤 Utilisateur: eleve_01
+[09:09:32] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[09:09:32] ✅ Connecté au serveur !
+[09:09:41] 🔑 Envoi des identifiants...
+[09:09:41] ✅ Authentification réussie ! ID: eleve_01
+[09:09:41] 👂 Écoute des commandes du serveur...
+[09:09:43] 📸 Demande de capture d'écran reçue
+[09:09:43] 📸 Capture de l'écran en cours...
+[09:09:44] ✅ Capture réussie (112.9 KB)
+[09:09:44] ✅ Screenshot envoyé au serveur
+[09:09:47] 📸 Demande de capture d'écran reçue
+[09:09:47] 📸 Capture de l'écran en cours...
+[09:09:47] ✅ Capture réussie (112.8 KB)
+[09:09:47] ✅ Screenshot envoyé au serveur
+[09:09:51] 📸 Demande de capture d'écran reçue
+[09:09:51] 📸 Capture de l'écran en cours...
+[09:09:51] ✅ Capture réussie (112.9 KB)
+[09:09:51] ✅ Screenshot envoyé au serveur
+[09:09:51] 📸 Demande de capture d'écran reçue
+[09:09:51] 📸 Capture de l'écran en cours...
+[09:09:51] ✅ Capture réussie (112.9 KB)
+[09:09:51] ✅ Screenshot envoyé au serveur
+[09:09:52] 📸 Demande de capture d'écran reçue
+[09:09:52] 📸 Capture de l'écran en cours...
+[09:09:52] ✅ Capture réussie (112.7 KB)
+[09:09:52] ✅ Screenshot envoyé au serveur
+[09:09:52] 📸 Demande de capture d'écran reçue
+[09:09:52] 📸 Capture de l'écran en cours...
+[09:09:52] ✅ Capture réussie (113.0 KB)
+[09:09:52] ✅ Screenshot envoyé au serveur
+[09:10:11] 💓 Heartbeat envoyé
+[09:10:41] 💓 Heartbeat envoyé
+[09:11:11] 💓 Heartbeat envoyé
+[09:11:41] 💓 Heartbeat envoyé
+[09:11:46] 📸 Demande de capture d'écran reçue
+[09:11:46] 📸 Capture de l'écran en cours...
+[09:11:46] ✅ Capture réussie (118.6 KB)
+[09:11:46] ✅ Screenshot envoyé au serveur
+[09:11:50] 📸 Demande de capture d'écran reçue
+[09:11:50] 📸 Capture de l'écran en cours...
+[09:11:50] ✅ Capture réussie (183.2 KB)
+[09:11:50] ✅ Screenshot envoyé au serveur
+[09:11:50] 📸 Demande de capture d'écran reçue
+[09:11:50] 📸 Capture de l'écran en cours...
+[09:11:51] ✅ Capture réussie (183.3 KB)
+[09:11:51] ✅ Screenshot envoyé au serveur
+[09:12:11] 💓 Heartbeat envoyé
+[09:12:41] 💓 Heartbeat envoyé
+[09:13:11] 💓 Heartbeat envoyé
+[09:13:41] 💓 Heartbeat envoyé
+[09:14:11] 💓 Heartbeat envoyé
+[09:14:41] 💓 Heartbeat envoyé
+[09:15:11] 💓 Heartbeat envoyé
+[09:15:41] 💓 Heartbeat envoyé
+[09:16:11] 💓 Heartbeat envoyé
+[09:16:41] 💓 Heartbeat envoyé
+[09:17:11] 💓 Heartbeat envoyé
+[09:17:41] 💓 Heartbeat envoyé
+[09:18:11] 💓 Heartbeat envoyé
+[09:18:41] 💓 Heartbeat envoyé
+[09:19:11] 💓 Heartbeat envoyé
+[09:19:41] 💓 Heartbeat envoyé
+[09:20:11] 💓 Heartbeat envoyé
+[09:20:41] 💓 Heartbeat envoyé
+[09:21:03] 📸 Demande de capture d'écran reçue
+[09:21:03] 📸 Capture de l'écran en cours...
+[09:21:03] ✅ Capture réussie (122.0 KB)
+[09:21:03] ✅ Screenshot envoyé au serveur
+[09:21:11] 💓 Heartbeat envoyé
+[09:21:41] 💓 Heartbeat envoyé
+[09:22:11] 💓 Heartbeat envoyé
+[10:08:31] 🚀 Démarrage de l'agent...
+[10:08:31] 👤 Utilisateur: eleve_01
+[10:08:31] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[10:08:31] ✅ Connecté au serveur !
+[10:08:38] 🔑 Envoi des identifiants...
+[10:08:38] ✅ Authentification réussie ! ID: eleve_01
+[10:08:38] 👂 Écoute des commandes du serveur...
+[10:08:42] 📸 Demande de capture d'écran reçue
+[10:08:42] 📸 Capture de l'écran en cours...
+[10:08:42] ✅ Capture réussie (109.4 KB)
+[10:08:42] ✅ Screenshot envoyé au serveur
+[10:08:44] 📸 Demande de capture d'écran reçue
+[10:08:44] 📸 Capture de l'écran en cours...
+[10:08:45] ✅ Capture réussie (109.4 KB)
+[10:08:45] ✅ Screenshot envoyé au serveur
+[10:09:04] 📸 Demande de capture d'écran reçue
+[10:09:04] 📸 Capture de l'écran en cours...
+[10:09:04] ✅ Capture réussie (189.1 KB)
+[10:09:04] ✅ Screenshot envoyé au serveur
+[10:09:08] 💓 Heartbeat envoyé
+[10:09:11] 📸 Demande de capture d'écran reçue
+[10:09:11] 📸 Capture de l'écran en cours...
+[10:09:11] ✅ Capture réussie (193.2 KB)
+[10:09:11] ✅ Screenshot envoyé au serveur
+[10:09:13] 📸 Demande de capture d'écran reçue
+[10:09:13] 📸 Capture de l'écran en cours...
+[10:09:14] ✅ Capture réussie (192.2 KB)
+[10:09:14] ✅ Screenshot envoyé au serveur
+[10:09:16] 📸 Demande de capture d'écran reçue
+[10:09:16] 📸 Capture de l'écran en cours...
+[10:09:16] ✅ Capture réussie (192.8 KB)
+[10:09:16] ✅ Screenshot envoyé au serveur
+[10:09:19] 📸 Demande de capture d'écran reçue
+[10:09:19] 📸 Capture de l'écran en cours...
+[10:09:19] ✅ Capture réussie (192.3 KB)
+[10:09:19] ✅ Screenshot envoyé au serveur
+[10:09:38] 💓 Heartbeat envoyé
+[10:10:08] 💓 Heartbeat envoyé
+[10:10:38] 💓 Heartbeat envoyé
+[10:11:08] 💓 Heartbeat envoyé
+[10:11:38] 💓 Heartbeat envoyé
+[10:12:08] 💓 Heartbeat envoyé
+[10:12:38] 💓 Heartbeat envoyé
+[10:13:08] 💓 Heartbeat envoyé
+[10:52:44] 🚀 Démarrage de l'agent...
+[10:52:44] 👤 Utilisateur: eleve_01
+[10:52:44] 🔌 Tentative de connexion à 127.0.0.1:5555...
+[10:52:44] ✅ Connecté au serveur !
+[10:52:53] 🔑 Envoi des identifiants...
+[10:52:53] ✅ Authentification réussie ! ID: eleve_01
+[10:52:53] 👂 Écoute des commandes du serveur...
+[10:52:57] 📸 Demande de capture d'écran reçue
+[10:52:57] 📸 Capture de l'écran en cours...
+[10:52:57] ✅ Capture réussie (107.0 KB)
+[10:52:57] ✅ Screenshot envoyé au serveur
+[10:53:00] 📸 Demande de capture d'écran reçue
+[10:53:00] 📸 Capture de l'écran en cours...
+[10:53:00] ✅ Capture réussie (106.4 KB)
+[10:53:00] ✅ Screenshot envoyé au serveur
+[10:53:12] 📸 Demande de capture d'écran reçue
+[10:53:12] 📸 Capture de l'écran en cours...
+[10:53:12] ✅ Capture réussie (202.8 KB)
+[10:53:12] ✅ Screenshot envoyé au serveur
+[10:53:16] 📸 Demande de capture d'écran reçue
+[10:53:16] 📸 Capture de l'écran en cours...
+[10:53:16] ✅ Capture réussie (202.6 KB)
+[10:53:16] ✅ Screenshot envoyé au serveur
+[10:53:23] 💓 Heartbeat envoyé
+[10:53:53] 💓 Heartbeat envoyé
+[10:54:23] 💓 Heartbeat envoyé
+[10:54:53] 💓 Heartbeat envoyé
+[10:55:23] 💓 Heartbeat envoyé
+[10:55:53] 💓 Heartbeat envoyé
+[10:56:23] 💓 Heartbeat envoyé
+[10:56:53] 💓 Heartbeat envoyé
+[10:57:23] 💓 Heartbeat envoyé
+[10:57:53] 💓 Heartbeat envoyé
+[10:58:23] 💓 Heartbeat envoyé
+[10:58:53] 💓 Heartbeat envoyé
+[10:59:23] 💓 Heartbeat envoyé
+[10:59:52] 📸 Demande de capture d'écran reçue
+[10:59:52] 📸 Capture de l'écran en cours...
+[10:59:52] ✅ Capture réussie (215.9 KB)
+[10:59:52] ✅ Screenshot envoyé au serveur
+[10:59:53] 💓 Heartbeat envoyé
+[11:00:10] 📸 Demande de capture d'écran reçue
+[11:00:10] 📸 Capture de l'écran en cours...
+[11:00:10] ✅ Capture réussie (185.8 KB)
+[11:00:10] ✅ Screenshot envoyé au serveur
+[11:00:10] 📸 Demande de capture d'écran reçue
+[11:00:10] 📸 Capture de l'écran en cours...
+[11:00:10] ✅ Capture réussie (185.8 KB)
+[11:00:10] ✅ Screenshot envoyé au serveur
+[11:00:23] 💓 Heartbeat envoyé
+[11:00:53] 💓 Heartbeat envoyé
+[11:01:23] 💓 Heartbeat envoyé
+[11:01:53] 💓 Heartbeat envoyé
+[11:02:23] 💓 Heartbeat envoyé
+[11:02:53] 💓 Heartbeat envoyé
+[11:03:23] 💓 Heartbeat envoyé
+[11:03:53] 💓 Heartbeat envoyé
+[11:04:23] 💓 Heartbeat envoyé
+[11:04:53] 💓 Heartbeat envoyé
+[11:04:57] 📸 Demande de capture d'écran reçue
+[11:04:57] 📸 Capture de l'écran en cours...
+[11:04:57] ✅ Capture réussie (187.7 KB)
+[11:04:57] ✅ Screenshot envoyé au serveur
+[11:05:10] 📸 Demande de capture d'écran reçue
+[11:05:10] 📸 Capture de l'écran en cours...
+[11:05:10] ✅ Capture réussie (187.6 KB)
+[11:05:10] ✅ Screenshot envoyé au serveur
+[11:05:23] 💓 Heartbeat envoyé
+[11:05:53] 💓 Heartbeat envoyé
+[11:06:23] 💓 Heartbeat envoyé
+[11:06:53] 💓 Heartbeat envoyé
+[11:07:23] 💓 Heartbeat envoyé
+[11:07:53] 💓 Heartbeat envoyé
+[11:08:23] 💓 Heartbeat envoyé
+[11:08:53] 💓 Heartbeat envoyé
+[11:09:23] 💓 Heartbeat envoyé
+[11:09:53] 💓 Heartbeat envoyé
+[11:10:23] 💓 Heartbeat envoyé
+[11:10:53] 💓 Heartbeat envoyé
+[11:11:23] 💓 Heartbeat envoyé
+[11:11:30] 📸 Demande de capture d'écran reçue
+[11:11:30] 📸 Capture de l'écran en cours...
+[11:11:30] ✅ Capture réussie (142.9 KB)
+[11:11:30] ✅ Screenshot envoyé au serveur
+[11:11:33] 📸 Demande de capture d'écran reçue
+[11:11:33] 📸 Capture de l'écran en cours...
+[11:11:33] ✅ Capture réussie (142.9 KB)
+[11:11:33] ✅ Screenshot envoyé au serveur
+[11:11:53] 💓 Heartbeat envoyé
+[11:12:23] 💓 Heartbeat envoyé
+[11:12:53] 💓 Heartbeat envoyé
+[11:13:23] 💓 Heartbeat envoyé
+[11:13:53] 💓 Heartbeat envoyé
+[11:14:23] 💓 Heartbeat envoyé
+[11:14:53] 💓 Heartbeat envoyé
+[11:15:23] 💓 Heartbeat envoyé
+[11:15:36] 📸 Demande de capture d'écran reçue
+[11:15:36] 📸 Capture de l'écran en cours...
+[11:15:36] ✅ Capture réussie (128.0 KB)
+[11:15:36] ✅ Screenshot envoyé au serveur
+[11:15:39] 📸 Demande de capture d'écran reçue
+[11:15:39] 📸 Capture de l'écran en cours...
+[11:15:39] ✅ Capture réussie (128.0 KB)
+[11:15:39] ✅ Screenshot envoyé au serveur
+[11:15:39] 📸 Demande de capture d'écran reçue
+[11:15:39] 📸 Capture de l'écran en cours...
+[11:15:39] ✅ Capture réussie (128.0 KB)
+[11:15:39] ✅ Screenshot envoyé au serveur
+[11:15:44] 📸 Demande de capture d'écran reçue
+[11:15:44] 📸 Capture de l'écran en cours...
+[11:15:44] ✅ Capture réussie (127.9 KB)
+[11:15:44] ✅ Screenshot envoyé au serveur
+[11:15:44] 📸 Demande de capture d'écran reçue
+[11:15:44] 📸 Capture de l'écran en cours...
+[11:15:44] ✅ Capture réussie (127.9 KB)
+[11:15:44] ✅ Screenshot envoyé au serveur
+[11:15:44] 📸 Demande de capture d'écran reçue
+[11:15:44] 📸 Capture de l'écran en cours...
+[11:15:44] ✅ Capture réussie (127.9 KB)
+[11:15:44] ✅ Screenshot envoyé au serveur
+[11:15:53] 💓 Heartbeat envoyé
+[11:16:23] 💓 Heartbeat envoyé
+[11:16:53] 💓 Heartbeat envoyé
+[11:17:23] 💓 Heartbeat envoyé
+[11:17:53] 💓 Heartbeat envoyé
+[11:18:23] 💓 Heartbeat envoyé
+[11:18:53] 💓 Heartbeat envoyé
+[11:19:23] 💓 Heartbeat envoyé
+[11:19:53] 💓 Heartbeat envoyé
+[11:20:23] 💓 Heartbeat envoyé
+[11:20:53] 💓 Heartbeat envoyé
+[11:21:23] 💓 Heartbeat envoyé
+[11:21:53] 💓 Heartbeat envoyé
+[11:22:23] 💓 Heartbeat envoyé
+[11:22:53] 💓 Heartbeat envoyé
+[11:23:23] 💓 Heartbeat envoyé
+[11:23:53] 💓 Heartbeat envoyé
+[11:24:23] 💓 Heartbeat envoyé
+[11:24:53] 💓 Heartbeat envoyé
+[11:25:23] 💓 Heartbeat envoyé
+[11:25:53] 💓 Heartbeat envoyé
+[11:26:23] 💓 Heartbeat envoyé
+[11:26:53] 💓 Heartbeat envoyé
+[11:27:23] 💓 Heartbeat envoyé
+[11:27:53] 💓 Heartbeat envoyé
+[11:28:23] 💓 Heartbeat envoyé
+[11:28:53] 💓 Heartbeat envoyé
+[11:29:23] 💓 Heartbeat envoyé
+[11:29:53] 💓 Heartbeat envoyé
+[11:30:23] 💓 Heartbeat envoyé
